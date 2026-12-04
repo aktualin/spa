@@ -24,7 +24,7 @@ export function InstagramForm({ post }: { post: InstagramFormData }) {
       listPath="/admin/homepage/instagram"
       backLabel="Back to the post list"
       heading={post.id ? "Edit Instagram post" : "Add Instagram post"}
-      intro="Posts are embedded directly from Instagram in the homepage feed section. No photos are uploaded."
+      intro="Posts are embedded directly from Instagram below the albums on the Gallery page (/gallery). No photos are uploaded."
       id={post.id}
       formAction={formAction}
       error={state.error}
@@ -50,7 +50,7 @@ export function InstagramForm({ post }: { post: InstagramFormData }) {
         />
       </Field>
       <Checkbox name="isPublished" defaultChecked={post.isPublished}>
-        Publish on the homepage
+        Show on the Gallery page
       </Checkbox>
     </Shell>
   );

@@ -12,27 +12,25 @@ import { getGalleryAlbums } from "@/lib/content/gallery";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { photoAltText } from "@/lib/domain/gallery";
 import { withPageSeo } from "@/lib/content/seo";
+import { getInstagramPosts } from "@/lib/content/homepage";
+import { getSiteSettings } from "@/lib/content/site";
+
+import { GalleryInstagram } from "./gallery-instagram";
+import { galleryLabels, instagramLabels } from "./gallery-labels";
 
 export async function generateMetadata(): Promise<Metadata> {
   return withPageSeo("/gallery", {});
 }
 
 export default async function GalleryPage() {
-  const [albums, pageCopy] = await Promise.all([getGalleryAlbums(), getPageCopy()]);
+  const [albums, pageCopy, posts, settings] = await Promise.all([
+    getGalleryAlbums(),
+    getPageCopy(),
+    getInstagramPosts(),
+    getSiteSettings(),
+  ]);
   const withPhotos = albums.filter((album) => album.photos.length > 0);
-  // Microcopy galeri dari CB; placeholder {n}/{m} diganti di komponen client.
-  const galleryLabels = {
-    altFallback: copy(pageCopy, "gallery.alt_fallback") || "KAMA Spa gallery photo",
-    gridAria: copy(pageCopy, "gallery.grid_aria") || "Open photo {n} of {m}",
-    lightboxPrev: copy(pageCopy, "gallery.lightbox_prev") || "Previous photo",
-    lightboxNext: copy(pageCopy, "gallery.lightbox_next") || "Next photo",
-    lightboxClose: copy(pageCopy, "gallery.lightbox_close") || "Close preview",
-    lightboxCounter: copy(pageCopy, "gallery.lightbox_counter") || "{n} / {m}",
-    marqueePrev: copy(pageCopy, "gallery.marquee_prev") || "Show previous photos",
-    marqueeNext: copy(pageCopy, "gallery.marquee_next") || "Show next photos",
-    marqueePause: copy(pageCopy, "gallery.marquee_pause") || "Pause photo scroll",
-    marqueePlay: copy(pageCopy, "gallery.marquee_play") || "Play photo scroll",
-  };
+  const labels = galleryLabels(pageCopy);
 
   return (
     <>
@@ -77,13 +75,21 @@ export default async function GalleryPage() {
                       // Alt kosong → caption → nama album.
                       altText: photoAltText(photo, album.name),
                     }))}
-                    labels={galleryLabels}
+                    labels={labels}
                   />
                 </div>
               </div>
             </Reveal>
           ))
         )}
+
+        {/* Instagram di bawah album; warna latar melanjutkan selang-seling album. */}
+        <GalleryInstagram
+          posts={posts}
+          instagramUrl={settings.instagramUrl || null}
+          labels={instagramLabels(pageCopy)}
+          tone={Math.max(withPhotos.length, 1) % 2 === 0 ? "bg-cream" : "bg-cream-soft"}
+        />
       </main>
       <Footer />
     </>

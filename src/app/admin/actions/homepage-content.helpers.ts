@@ -18,6 +18,8 @@ export function revalidateAll(path: string) {
   revalidatePath(path);
   revalidatePath("/admin/homepage");
   revalidatePath("/");
+  // Feed Instagram tampil di /gallery (section socials homepage sudah dihapus).
+  revalidatePath("/gallery");
 }
 
 export const ORDER = [{ sortOrder: "asc" as const }, { createdAt: "asc" as const }];

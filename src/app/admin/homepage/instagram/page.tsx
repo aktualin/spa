@@ -27,7 +27,7 @@ export default async function AdminHomepageInstagramPage({
   return (
     <ContentList
       title="Instagram Feed"
-      subtitle="Posts embedded in the homepage Instagram section. Just paste the post link — no photos are uploaded. The order in this list matches the order on the homepage."
+      subtitle="Posts embedded below the albums on the Gallery page (/gallery). Just paste the post link — no photos are uploaded. The order in this list matches the order on the page."
       basePath="/admin/homepage/instagram"
       addLabel="Add post"
       addDisabledNote={
