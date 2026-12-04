@@ -9,6 +9,7 @@ import { prisma } from "@/lib/prisma";
 import { deleteImageByUrl } from "@/lib/storage";
 
 import { checked, firstIssue, text } from "../promos/_kit/schema";
+import { ensureCoverAsFirstPhoto, isUsedAsPhoto } from "./gallery.cover-photo";
 import { albumSchema, revalidateGallery, type ActionState } from "./gallery.helpers";
 
 /** Simpan album baru (id kosong) atau ubah album yang ada. */
@@ -48,19 +49,28 @@ export async function saveAlbumAction(
       where: { id },
       select: { coverUrl: true },
     });
-    if (previous?.coverUrl && previous.coverUrl !== data.coverUrl) {
+    if (
+      previous?.coverUrl &&
+      previous.coverUrl !== data.coverUrl &&
+      !(await isUsedAsPhoto(previous.coverUrl))
+    ) {
       await deleteImageByUrl(previous.coverUrl).catch(() => {});
     }
   }
 
   if (id) {
     await prisma.galleryAlbum.update({ where: { id }, data });
-  } else {
-    await prisma.galleryAlbum.create({ data });
+    await ensureCoverAsFirstPhoto(id, data.coverUrl);
+    revalidateGallery();
+    redirect("/admin/gallery?saved=1");
   }
 
+  // Cover → foto pertama (langsung tampil di /gallery); lalu ke halaman foto
+  // untuk menambah foto lain.
+  const created = await prisma.galleryAlbum.create({ data, select: { id: true } });
+  await ensureCoverAsFirstPhoto(created.id, data.coverUrl);
   revalidateGallery();
-  redirect("/admin/gallery?saved=1");
+  redirect(`/admin/gallery/${created.id}?saved=1`);
 }
 
 export async function deleteAlbumAction(formData: FormData) {

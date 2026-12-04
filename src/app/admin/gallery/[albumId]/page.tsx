@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { CONTENT_ROLES } from "@/lib/domain/roles";
 
 import { StatusBanners } from "../../promos/_kit/list-ui";
+import { AlbumVisibilityNotice } from "../album-visibility";
 import { PhotoManager } from "../photo-manager";
 
 export const instant = false;
@@ -55,6 +56,12 @@ export default async function GalleryAlbumPhotosPage({
         saved={query.saved}
         deleted={query.deleted}
         deletedLabel="Photo deleted."
+      />
+
+      <AlbumVisibilityNotice
+        slug={album.slug}
+        isPublished={album.isPublished}
+        photoCount={album.photos.length}
       />
 
       <div className="mt-6">

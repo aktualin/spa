@@ -42,6 +42,10 @@ export function AlbumFields({ album }: { album: AlbumFormData }) {
         compact
       />
 
+      <p className="-mb-1 text-xs text-neutral-500">
+        If the album has no photos yet, the cover is also added as its first photo, so
+        the album appears on /gallery right after saving.
+      </p>
       <ImageField
         name="coverUrl"
         label="Album cover"

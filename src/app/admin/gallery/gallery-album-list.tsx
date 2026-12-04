@@ -30,6 +30,10 @@ export function AlbumRow({
             ) : (
               <Badge tone="muted">Draft</Badge>
             )}
+            {/* /gallery hanya menampilkan album yang punya foto. */}
+            {album._count.photos === 0 ? (
+              <Badge tone="amber">Hidden on /gallery: no photos</Badge>
+            ) : null}
           </div>
           <p className="mt-0.5 truncate text-xs text-neutral-500">
             /{album.slug} · {album._count.photos} photos
