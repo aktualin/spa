@@ -71,3 +71,5 @@ opencode-mem.jsonc
 docs/*md
 docs/user-guide/*md
 graphify-out
+docs/
+*.pdf

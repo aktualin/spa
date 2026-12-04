@@ -192,15 +192,29 @@ test("the Service Menu dropdown lists the five service categories", async ({
   await expect(panel).toBeVisible();
 
   // Only the column links live in a `ul`; the highlight card and the footer
-  // link are bare anchors, so `ul > li` isolates the five categories.
+  // link are bare anchors, so `ul > li` isolates the four categories.
   const labels = await panel.locator("ul > li").allTextContents();
   expect(labels.map((t) => t.trim())).toEqual([
     "Body Massage",
     "Chair Services",
     "Add Ons",
     "All Day Spa Packages",
-    "Loyalty Member",
   ]);
+
+  // Every service link opens its own catalog category page, mirroring the
+  // admin catalog. The old /menu anchors were ambiguous: #massage mixed chair
+  // + body massage and #body showed only 2 of the 5 add-ons (client feedback).
+  const serviceHrefs: Record<string, string> = {
+    "Body Massage": "/treatments/body-massage",
+    "Chair Services": "/treatments/reflexology",
+    "Add Ons": "/treatments/add-ons",
+    "All Day Spa Packages": "/treatments/packages",
+  };
+  for (const [name, href] of Object.entries(serviceHrefs)) {
+    await expect(
+      panel.getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", href);
+  }
 
   // The old external Google Drive price list is gone from the header.
   await expect(

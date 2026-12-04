@@ -47,7 +47,8 @@ test("halaman login terpisah dari frontend publik dan tidak diindeks", async ({
 test("AUTH-02/03: kredensial salah memberi pesan umum", async ({ page }) => {
   await page.goto("/admin/login");
   await page.getByLabel("Email").fill(`tidak-ada-${Date.now()}@contoh.test`);
-  await page.getByLabel("Password").fill("kata-sandi-salah-sekali");
+  // exact: the "Show password" toggle's aria-label also contains "password".
+  await page.getByLabel("Password", { exact: true }).fill("kata-sandi-salah-sekali");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByText("Email atau kata sandi salah.")).toBeVisible();
 });

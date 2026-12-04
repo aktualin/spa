@@ -10,11 +10,10 @@ export const megaGroups: Record<string, NavMegaGroup> = {
       {
         title: "Services",
         links: [
-          { label: "Body Massage", href: "/menu#massage" },
-          { label: "Chair Services", href: "/menu#massage" },
-          { label: "Add Ons", href: "/menu#body" },
-          { label: "All Day Spa Packages", href: "/menu#packages" },
-          { label: "Loyalty Member", href: "/membership" },
+          { label: "Body Massage", href: "/treatments/body-massage" },
+          { label: "Chair Services", href: "/treatments/reflexology" },
+          { label: "Add Ons", href: "/treatments/add-ons" },
+          { label: "All Day Spa Packages", href: "/treatments/packages" },
         ],
       },
     ],

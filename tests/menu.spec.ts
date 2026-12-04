@@ -3,8 +3,10 @@ import { expect, test } from "@playwright/test";
 /**
  * Menu page regression tests.
  *
- * The footer and the Service Menu dropdown link to `/menu#…` anchors. Those
- * anchors only work when the section exists *and* clears the fixed header —
+ * The Service Menu dropdown and the footer "Services" column link to the
+ * catalog category pages (`/treatments/<category>`), not to these anchors.
+ * The `/menu#…` anchors still exist for in-content links and old bookmarks;
+ * they only work when the section exists *and* clears the fixed header —
  * the second half is easy to break with a spacing change.
  */
 
@@ -64,7 +66,7 @@ test("anchoring a section clears the fixed header", async ({ page }) => {
   }
 });
 
-test("every navigation link to the menu resolves to an existing anchor", async ({
+test("every link to a menu anchor resolves to an existing section", async ({
   page,
 }) => {
   const hrefs = await page.evaluate(() =>
@@ -73,8 +75,8 @@ test("every navigation link to the menu resolves to an existing anchor", async (
     ),
   );
 
-  expect(hrefs.length).toBeGreaterThan(0);
-
+  // The navigation no longer links here, so zero links is valid; any link
+  // that does exist must still land on a real section.
   for (const href of new Set(hrefs)) {
     const id = href.split("#")[1];
     await expect(page.locator(`#${id}`)).toHaveCount(1);

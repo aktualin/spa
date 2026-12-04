@@ -6,10 +6,10 @@
  */
 export const footerLinks = {
   Services: [
-    { label: "Body Massage", href: "/menu#massage" },
-    { label: "Chair Services", href: "/menu#massage" },
-    { label: "Add Ons", href: "/menu#body" },
-    { label: "All Day Spa Packages", href: "/menu#packages" },
+    { label: "Body Massage", href: "/treatments/body-massage" },
+    { label: "Chair Services", href: "/treatments/reflexology" },
+    { label: "Add Ons", href: "/treatments/add-ons" },
+    { label: "All Day Spa Packages", href: "/treatments/packages" },
   ],
   Corporate: [
     { label: "Corporate Wellness", href: "/corporate" },

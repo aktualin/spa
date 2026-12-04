@@ -71,7 +71,7 @@ test.afterAll(async () => {
 async function login(page: Page) {
   await page.goto("/admin/login?next=/admin/treatments");
   await page.getByLabel("Email").fill(EMAIL);
-  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL((url) => url.pathname === "/admin/treatments", { timeout: SAVE_TIMEOUT });
 }
