@@ -16,6 +16,7 @@ export function RichTextToolbar({
   onFile,
   onOpenPicker,
   onImagePlacement,
+  allowImages = true,
 }: {
   run: (command: string, value?: string) => void;
   busy: boolean;
@@ -23,6 +24,7 @@ export function RichTextToolbar({
   onFile: (file: File) => void;
   onOpenPicker: () => void;
   onImagePlacement: (placement: ImagePlacement) => void;
+  allowImages?: boolean;
 }) {
   function addLink() {
     const url = window.prompt("Link URL (https://…, mailto:…, or /page)");
@@ -49,6 +51,8 @@ export function RichTextToolbar({
       <span className="mx-1 w-px bg-neutral-200" aria-hidden="true" />
       <button type="button" title="Link" className={tool} onClick={addLink}>Link</button>
       <button type="button" title="Remove link" className={tool} onClick={() => run("unlink")}>Unlink</button>
+      {allowImages ? (
+        <>
       <label className={`${tool} cursor-pointer font-normal`} title="Upload image">
         {busy ? "Uploading…" : "Image"}
         <input
@@ -72,6 +76,8 @@ export function RichTextToolbar({
       <button type="button" title="Image centered" className={tool} onClick={() => onImagePlacement("center")}>Center</button>
       <button type="button" title="Full-width image, text above/below" className={tool} onClick={() => onImagePlacement("block")}>Block</button>
       <span className="mx-1 w-px bg-neutral-200" aria-hidden="true" />
+        </>
+      ) : null}
       <button type="button" title="Clear formatting" className={tool} onClick={() => run("removeFormat")}>Tx</button>
       <button type="button" title="Undo" className={tool} onClick={() => run("undo")}>Undo</button>
       <button type="button" title="Redo" className={tool} onClick={() => run("redo")}>Redo</button>

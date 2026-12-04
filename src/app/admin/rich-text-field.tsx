@@ -5,7 +5,7 @@ import { useState } from "react";
 import { MediaPicker } from "./media-picker";
 import { useRichTextEditor } from "./rich-text-editor";
 import { ModeTabs, VisualEditor } from "./rich-text-modes";
-import { HtmlEditor, PreviewPane } from "./rich-text-panes";
+import { HtmlEditor, PreviewPane, RichTextFooter } from "./rich-text-panes";
 import { RichTextToolbar } from "./rich-text-toolbar";
 import { useInlineImageUpload } from "./image-upload";
 
@@ -20,6 +20,7 @@ export function RichTextField({
   folder = "content",
   hint,
   compact = false,
+  allowImages = true,
   onHtmlChange,
 }: {
   name: string;
@@ -30,6 +31,8 @@ export function RichTextField({
   hint?: string;
   /** Tinggi awal lebih pendek untuk deskripsi singkat. */
   compact?: boolean;
+  /** false → toolbar tanpa unggah/pilih/posisi gambar (mis. deskripsi album). */
+  allowImages?: boolean;
   /** Dipanggil setiap HTML editor berubah (dipakai pratinjau split-view). */
   onHtmlChange?: (html: string) => void;
 }) {
@@ -63,6 +66,7 @@ export function RichTextField({
               onFile={(file) => void uploadImage(file)}
               onOpenPicker={() => setPickerOpen(true)}
               onImagePlacement={setImagePlacement}
+              allowImages={allowImages}
             />
             <VisualEditor
               editorRef={editorRef}
@@ -83,16 +87,7 @@ export function RichTextField({
         ) : null}
       </div>
 
-      <p className="text-xs text-neutral-500">
-        {hint ??
-          "Format text via the toolbar, or switch to the HTML tab to write/paste HTML. Scripts, iframes, and dangerous attributes are removed automatically."}
-      </p>
-
-      {error ? (
-        <p role="alert" className="text-xs text-red-700">
-          {error}
-        </p>
-      ) : null}
+      <RichTextFooter hint={hint} error={error} />
 
       <MediaPicker
         open={pickerOpen}

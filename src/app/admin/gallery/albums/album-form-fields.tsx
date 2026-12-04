@@ -40,6 +40,7 @@ export function AlbumFields({ album }: { album: AlbumFormData }) {
         defaultValue={album.description}
         folder="gallery"
         compact
+        allowImages={false}
       />
 
       <p className="-mb-1 text-xs text-neutral-500">

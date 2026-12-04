@@ -7,7 +7,7 @@ import {
   PublicPageHeader,
   PublicSectionHeader,
 } from "@/components/public/page-parts";
-import { GalleryGrid } from "@/components/public/gallery-grid";
+import { GalleryMarquee } from "@/components/public/gallery-marquee";
 import { getGalleryAlbums } from "@/lib/content/gallery";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { photoAltText } from "@/lib/domain/gallery";
@@ -28,6 +28,10 @@ export default async function GalleryPage() {
     lightboxNext: copy(pageCopy, "gallery.lightbox_next") || "Next photo",
     lightboxClose: copy(pageCopy, "gallery.lightbox_close") || "Close preview",
     lightboxCounter: copy(pageCopy, "gallery.lightbox_counter") || "{n} / {m}",
+    marqueePrev: copy(pageCopy, "gallery.marquee_prev") || "Show previous photos",
+    marqueeNext: copy(pageCopy, "gallery.marquee_next") || "Show next photos",
+    marqueePause: copy(pageCopy, "gallery.marquee_pause") || "Pause photo scroll",
+    marqueePlay: copy(pageCopy, "gallery.marquee_play") || "Play photo scroll",
   };
 
   return (
@@ -66,7 +70,7 @@ export default async function GalleryPage() {
                   description={album.description || undefined}
                 />
                 <div className="mt-8">
-                  <GalleryGrid
+                  <GalleryMarquee
                     photos={album.photos.map((photo) => ({
                       imageUrl: photo.imageUrl,
                       caption: photo.caption,

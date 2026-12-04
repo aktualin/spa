@@ -45,3 +45,19 @@ export function PreviewPane({
     <p className={`${minHeight} px-3 py-2 text-sm text-neutral-400`}>No content yet.</p>
   );
 }
+/** Petunjuk di bawah editor + pesan error unggah gambar. */
+export function RichTextFooter({ hint, error }: { hint?: string; error: string | null }) {
+  return (
+    <>
+      <p className="text-xs text-neutral-500">
+        {hint ??
+          "Format text via the toolbar, or switch to the HTML tab to write/paste HTML. Scripts, iframes, and dangerous attributes are removed automatically."}
+      </p>
+      {error ? (
+        <p role="alert" className="text-xs text-red-700">
+          {error}
+        </p>
+      ) : null}
+    </>
+  );
+}
