@@ -8,8 +8,7 @@ import Link from "next/link";
 
 import type { CatalogTreatment } from "@/lib/content/catalog";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
-import { formatDuration } from "@/lib/domain/pricing";
-import { formatIdr } from "@/lib/format";
+import { formatCompactIdr, formatDuration } from "@/lib/domain/pricing";
 
 import { CatalogBadges } from "./catalog-badges";
 import { CatalogWaCta } from "./catalog-cta";
@@ -17,16 +16,21 @@ import { toPlainText } from "@/lib/domain/rich-text";
 
 type TreatmentCardProps = {
   treatment: CatalogTreatment;
+  serviceMenuCard?: boolean;
   /** Tampilkan tombol WhatsApp di dalam kartu. */
   withCta?: boolean;
 };
 
-export async function TreatmentCard({ treatment, withCta = false }: TreatmentCardProps) {
+export async function TreatmentCard({
+  treatment,
+  serviceMenuCard = false,
+  withCta = false,
+}: TreatmentCardProps) {
   const pageCopy = await getPageCopy();
   const first = treatment.options[0];
 
   return (
-    <div className="treatment-card w-dyn-item">
+    <div className={`treatment-card w-dyn-item ${serviceMenuCard ? "service-menu-card" : ""}`}>
       <Link
         href={`/treatments/${treatment.categorySlug}/${treatment.slug}`}
         className="treatment-card_image image-container"
@@ -49,13 +53,17 @@ export async function TreatmentCard({ treatment, withCta = false }: TreatmentCar
           newLabel={copy(pageCopy, "global.badge_new")}
           bestSellerLabel={copy(pageCopy, "global.badge_best_seller")}
         />
-        <h3 className="header-s font-title not-italic font-normal">
+        <h3
+          className={`header-s ${serviceMenuCard ? "font-title not-italic font-bold" : ""}`}
+        >
           <Link href={`/treatments/${treatment.categorySlug}/${treatment.slug}`}>
             {treatment.name}
           </Link>
         </h3>
         {treatment.description ? (
-          <div className="body-m text-color-gray">{toPlainText(treatment.description)}</div>
+          <div className="body-m text-color-gray">
+            {toPlainText(treatment.description)}
+          </div>
         ) : null}
 
         {treatment.options.length > 0 ? (
@@ -65,7 +73,7 @@ export async function TreatmentCard({ treatment, withCta = false }: TreatmentCar
                 <span className="price-row_duration">
                   {option.label || formatDuration(option.durationMin)}
                 </span>
-                <span className="price-row_value">{formatIdr(option.priceIdr)}</span>
+                <span>{formatCompactIdr(option.priceIdr)}</span>
               </div>
             ))}
           </div>
@@ -74,7 +82,7 @@ export async function TreatmentCard({ treatment, withCta = false }: TreatmentCar
             <span className="caption-s text-color-gray">
               {first.label || formatDuration(first.durationMin)}
             </span>
-            <span className="price-row_value">{formatIdr(first.priceIdr)}</span>
+            <span>{formatCompactIdr(first.priceIdr)}</span>
           </div>
         ) : null}
 

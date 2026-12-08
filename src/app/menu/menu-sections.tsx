@@ -85,8 +85,12 @@ export function MenuBodyAddOns({
                 <AddonImage src={s.image} alt={s.name} />
                 <div className="treatment-card_body">
                   <div className="eyebrow-s text-style-allcaps">{categoryLabels[s.category]}</div>
-                  <h3 className="header-s">{s.name}</h3>
-                  <div className="body-m text-color-gray">{toPlainText(s.description)}</div>
+                  <h3 className="header-s font-title not-italic font-bold">
+                    {s.name}
+                  </h3>
+                  <div className="body-m font-normal text-color-gray">
+                    {toPlainText(s.description)}
+                  </div>
                   <AddonPriceRow price={s.price} pageCopy={pageCopy} />
                 </div>
               </div>

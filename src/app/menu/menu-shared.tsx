@@ -1,4 +1,5 @@
 import { copy, type PageCopy } from "@/lib/content/page-copy";
+import { formatCompactPriceLabel } from "@/lib/domain/pricing";
 
 /** Bagian kecil bersama halaman /menu — markup identik dengan asalnya. */
 
@@ -26,7 +27,7 @@ export function AddonPriceRow({ price, pageCopy }: { price: string; pageCopy: Pa
   return (
     <div className="treatment-card_price-row">
       <span className="caption-s text-color-gray">{copy(pageCopy, "menu.addon_label")}</span>
-      <span className="price-row_value">{price}</span>
+      <span>{formatCompactPriceLabel(price)}</span>
     </div>
   );
 }

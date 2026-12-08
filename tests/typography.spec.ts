@@ -31,9 +31,22 @@ test("hero homepage: H1 Playfair Display italic", async ({ page }) => {
   expect(card?.weight).toBe("400");
 });
 
-test("/menu: H1 italic, nama treatment Playfair regular", async ({ page }) => {
-  await page.goto("/menu");
-  const h1 = await typeOf(page, "h1.header-xxl");
+test("/menu: judul kartu bold; harga tetap Playfair regular", async ({ page }) => {
+  await page.goto("/menu", { waitUntil: "domcontentloaded" });
+  const card = await typeOf(page, "h3.header-s");
+  expect(card?.family).toContain("Playfair Display");
+  expect(card?.style).toBe("normal");
+  expect(card?.weight).toBe("700");
+  const price = await typeOf(page, ".price-row_value");
+  expect(price?.family).toContain("Playfair Display");
+  expect(price?.style).toBe("normal");
+  expect(price?.weight).toBe("400");
+});
+
+test("/treatments: H1 italic, nama treatment Playfair regular", async ({ page }) => {
+  test.slow();
+  await page.goto("/treatments", { waitUntil: "domcontentloaded" });
+  const h1 = await typeOf(page, "h1");
   expect(h1?.family).toContain("Playfair Display");
   expect(h1?.style).toBe("italic");
   const card = await typeOf(page, "h3.header-s");
@@ -42,12 +55,23 @@ test("/menu: H1 italic, nama treatment Playfair regular", async ({ page }) => {
   expect(card?.weight).toBe("400");
 });
 
-test("/treatments: H1 italic, nama treatment Playfair regular", async ({ page }) => {
-  await page.goto("/treatments");
-  const h1 = await typeOf(page, "h1");
-  expect(h1?.family).toContain("Playfair Display");
-  expect(h1?.style).toBe("italic");
-  const card = await typeOf(page, "h3.header-s");
+test("/menu service detail: title bold, details and price regular Playfair", async ({ page }) => {
+  await page.goto("/menu/sukma-laya", { waitUntil: "domcontentloaded" });
+  const title = await typeOf(page, "h1.header-xxl");
+  expect(title?.family).toContain("Playfair Display");
+  expect(title?.style).toBe("normal");
+  expect(title?.weight).toBe("600");
+  const details = await typeOf(page, ".body-l");
+  expect(details?.weight).toBe("400");
+  const price = await typeOf(page, ".price-row_value");
+  expect(price?.family).toContain("Playfair Display");
+  expect(price?.style).toBe("normal");
+  expect(price?.weight).toBe("400");
+});
+
+test("Our Story journal cards use Playfair Display regular", async ({ page }) => {
+  await page.goto("/our-story/journal", { waitUntil: "domcontentloaded" });
+  const card = await typeOf(page, "h2.font-title.not-italic");
   expect(card?.family).toContain("Playfair Display");
   expect(card?.style).toBe("normal");
   expect(card?.weight).toBe("400");

@@ -6,7 +6,7 @@ import { ImageCarousel } from "@/components/image-carousel";
 import { getPackage, getPackages } from "@/lib/content/catalog";
 import { getCatalogImagesBySlug } from "@/lib/content/content-images";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
-import { formatDuration } from "@/lib/domain/pricing";
+import { formatCompactIdr, formatDuration } from "@/lib/domain/pricing";
 import { formatIdr } from "@/lib/format";
 import { whatsAppHref } from "@/lib/content/whatsapp";
 import { RichText } from "@/components/rich-text";
@@ -51,19 +51,23 @@ export async function PackageDetailContent({ params }: PackagePageProps) {
                 {copy(pageCopy, "catalog.package.back")}
               </BackLink>
               <span className="eyebrow text-cocoa/60">{copy(pageCopy, "catalog.package.eyebrow")}</span>
-              <h1 className="font-title italic text-title md:text-[2.375rem] md:leading-[1.2]">
+              <h1
+                className="font-title not-italic font-semibold text-title
+                  md:text-[2.375rem] md:leading-[1.2]"
+              >
                 {pkg.name}
               </h1>
-              <RichText value={pkg.description} className="max-w-[52ch] text-lead text-cocoa/70" />
+              <RichText
+                value={pkg.description}
+                className="max-w-[52ch] text-lead font-normal text-cocoa/70"
+              />
               <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
                 {pkg.durationMin ? (
                   <span className="text-caption text-cocoa/60">
                     {formatDuration(pkg.durationMin)}
                   </span>
                 ) : null}
-                <span className="font-display text-title-sm">
-                  {formatIdr(pkg.priceIdr)}
-                </span>
+                <span>{formatCompactIdr(pkg.priceIdr)}</span>
               </div>
               <div>
                 <WaLink href={waHref} context="package">

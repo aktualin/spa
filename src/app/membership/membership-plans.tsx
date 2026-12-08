@@ -41,7 +41,7 @@ export function MembershipPlans({
                     <span className="price-row_duration">
                       {membershipPriceText(plan)}
                     </span>
-                    <span className="price-row_value">{plan.billingNote}</span>
+                    <span className="font-normal">{plan.billingNote}</span>
                   </div>
                   <RichText value={plan.summary} className="body-m text-color-gray" />
                   <BenefitList items={plan.benefits} />

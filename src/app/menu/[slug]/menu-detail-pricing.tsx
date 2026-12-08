@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "@/components/icons";
 import { copy, type PageCopy } from "@/lib/content/page-copy";
+import { formatCompactPriceLabel } from "@/lib/domain/pricing";
 import type { Package, Treatment } from "@/data/content";
 
 /** Kartu harga detail menu: paket (includes) atau treatment (per durasi). */
@@ -22,7 +23,7 @@ export function MenuDetailPricing({
           <>
             <div className="price-row">
               <span className="price-row_duration">{entry.duration}</span>
-              <span className="price-row_value">{entry.price}</span>
+              <span>{formatCompactPriceLabel(entry.price)}</span>
             </div>
             <div className="spacer-small" />
             <div className="eyebrow-s text-style-allcaps">{copy(pageCopy, "menu.detail.include_label")}</div>
@@ -39,7 +40,7 @@ export function MenuDetailPricing({
           entry.prices.map((p) => (
             <div key={p.duration} className="price-row">
               <span className="price-row_duration">{p.duration}</span>
-              <span className="price-row_value">{p.price}</span>
+              <span>{formatCompactPriceLabel(p.price)}</span>
             </div>
           ))
         )}

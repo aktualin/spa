@@ -26,7 +26,10 @@ export function JournalPostOthers({
               href={`/our-story/journal/${other.slug}`}
               className="group flex flex-col gap-2"
             >
-              <h3 className="font-display text-title-sm transition-opacity group-hover:opacity-70">
+              <h3
+                className="font-title not-italic font-normal text-title-sm
+                  transition-opacity group-hover:opacity-70"
+              >
                 {other.title}
               </h3>
               {other.excerpt ? (

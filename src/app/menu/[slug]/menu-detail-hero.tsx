@@ -21,7 +21,9 @@ export function MenuDetailHero({
                   ? copy(pageCopy, "menu.packages.eyebrow")
                   : entry.category}
               </div>
-              <h1 className="header-xxl">{entry.name}</h1>
+              <h1 className="header-xxl font-title not-italic font-semibold">
+                {entry.name}
+              </h1>
               <div className="body-m text-color-gray">
                 {entry.kind === "package" ? entry.subtitle : entry.tagline}
               </div>

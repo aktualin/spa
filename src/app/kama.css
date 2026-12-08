@@ -639,11 +639,6 @@ video {
   color: var(--kama-gray-03);
 }
 
-.price-row_value {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-}
-
 .package-card {
   display: flex;
   flex-direction: column;
@@ -1402,6 +1397,10 @@ html[data-js="true"] .kama-reveal.is-visible {
   font-weight: 400;
   line-height: 1.25;
   margin-block: 1.5em 0.6em;
+}
+.our-story-prose :where(h2, h3, h4, h5) {
+  font-family: var(--font-title);
+  font-style: normal;
 }
 .kama-prose > :where(h2, h3, h4, h5):first-child {
   margin-top: 0;

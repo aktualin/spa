@@ -38,7 +38,11 @@ export async function CategoryContent({ params }: CategoryPageProps) {
           {category.treatments.length > 0 ? (
             <div className="w-layout-grid whats-new_list">
               {category.treatments.map((treatment) => (
-                <TreatmentCard key={treatment.slug} treatment={treatment} />
+                <TreatmentCard
+                  key={treatment.slug}
+                  treatment={treatment}
+                  serviceMenuCard
+                />
               ))}
             </div>
           ) : (

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { CatalogBadges } from "@/components/public/catalog-badges";
 import type { CatalogTreatment } from "@/lib/content/catalog";
-import { toPriceLabel } from "@/lib/content/catalog";
+import { formatCompactIdr } from "@/lib/domain/pricing";
 import { copy, type PageCopy } from "@/lib/content/page-copy";
 import { toPlainText } from "@/lib/domain/rich-text";
 
@@ -53,9 +53,7 @@ export function SignatureTreatmentCard({
             <span className="caption-s text-cocoa/60">
               {price.label}
             </span>
-            <span className="font-small text-title-sm">
-              {toPriceLabel(price.priceIdr)}
-            </span>
+            <span>{formatCompactIdr(price.priceIdr)}</span>
           </div>
         ) : null}
       </div>

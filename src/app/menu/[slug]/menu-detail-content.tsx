@@ -52,7 +52,7 @@ export async function MenuDetailContent({ params }: TreatmentPageProps) {
 
                 <div className="spacer-large" />
 
-                <RichText value={entry.description} className="body-l" />
+                <RichText value={entry.description} className="body-l font-normal" />
 
                 {entry.kind === "package" ? (
                   <>

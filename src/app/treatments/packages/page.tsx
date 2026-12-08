@@ -38,7 +38,11 @@ export default async function PackagesPage() {
             {packages.length > 0 ? (
               <div className="w-layout-grid whats-new_list">
                 {packages.map((pkg) => (
-                  <PackageCard key={pkg.slug} pkg={pkg} />
+                  <PackageCard
+                    key={pkg.slug}
+                    pkg={pkg}
+                    serviceMenuCard
+                  />
                 ))}
               </div>
             ) : (

@@ -1,7 +1,7 @@
 import { WhatsAppLink } from "@/components/public/page-parts";
 import type { RetailCatalogItem } from "@/lib/content/retail";
 import { copy, type PageCopy } from "@/lib/content/page-copy";
-import { formatIdr } from "@/lib/format";
+import { formatCompactIdr } from "@/lib/domain/pricing";
 import { RichText } from "@/components/rich-text";
 
 /** Kartu produk retail — pesan via WhatsApp, tanpa keranjang/checkout. */
@@ -28,7 +28,7 @@ export function ProductCard({
       <h2 className="font-display text-title-sm">{product.name}</h2>
       <RichText value={product.description} className="text-body text-cocoa/70" />
       {product.priceIdr !== null ? (
-        <span className="font-display text-title-sm">{formatIdr(product.priceIdr)}</span>
+        <span>{formatCompactIdr(product.priceIdr)}</span>
       ) : (
         <span className="text-body text-cocoa/60">{copy(copyBlocks, "retail.price_missing")}</span>
       )}

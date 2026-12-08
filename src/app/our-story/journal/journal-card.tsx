@@ -42,7 +42,10 @@ export function JournalCard({
           </span>
         ) : null}
       </div>
-      <h2 className="font-display text-title-sm transition-opacity group-hover:opacity-70">
+      <h2
+        className="font-title not-italic font-normal text-title-sm
+          transition-opacity group-hover:opacity-70"
+      >
         {post.title}
       </h2>
       {post.excerpt ? (

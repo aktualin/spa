@@ -67,3 +67,21 @@ export function formatMembershipPriceLabel(priceIdr: number): string {
 export function formatPriceLabel(priceIdr: number): string {
   return priceIdr % 1000 === 0 ? `${priceIdr / 1000}k` : String(priceIdr);
 }
+
+/** Rupiah penuh → harga ringkas untuk kartu layanan: 375000 → "Rp 375K". */
+export function formatCompactIdr(priceIdr: number): string {
+  const amountInThousands = priceIdr / 1_000;
+  const label = amountInThousands.toLocaleString("en-US", {
+    maximumFractionDigits: 2,
+  });
+  return `Rp ${label}K`;
+}
+
+/** Label harga ringkas → format kartu: "375k" → "Rp 375K". */
+export function formatCompactPriceLabel(price: string): string {
+  const label = price.trim().replace(/^rp\s*/i, "");
+  const priceIdr = parsePriceLabel(price);
+  return priceIdr > 0
+    ? formatCompactIdr(priceIdr)
+    : `Rp ${label.replace(/k$/i, "K")}`;
+}

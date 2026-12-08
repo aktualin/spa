@@ -2,8 +2,7 @@ import { Reveal } from "@/components/reveal";
 import { TreatmentCard } from "@/components/public/treatment-card";
 import { copy, type PageCopy } from "@/lib/content/page-copy";
 import type { CatalogTreatment } from "@/lib/content/catalog";
-import { formatDuration } from "@/lib/domain/pricing";
-import { formatIdr } from "@/lib/format";
+import { formatCompactIdr, formatDuration } from "@/lib/domain/pricing";
 
 /** Daftar harga per opsi durasi treatment. */
 export function TreatmentPricing({
@@ -31,9 +30,7 @@ export function TreatmentPricing({
               <span className="text-caption text-cocoa/60">
                 {formatDuration(option.durationMin)}
               </span>
-              <span className="font-display text-title-sm">
-                {formatIdr(option.priceIdr)}
-              </span>
+              <span>{formatCompactIdr(option.priceIdr)}</span>
             </li>
           ))}
         </ul>

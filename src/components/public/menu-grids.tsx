@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Check } from "@/components/icons";
 import type { Package as StaticPackage, Treatment as StaticTreatment } from "@/data/content";
 import { toPlainText } from "@/lib/domain/rich-text";
+import { formatCompactPriceLabel } from "@/lib/domain/pricing";
 
 export function MassageGrid({
   items,
@@ -26,11 +27,11 @@ export function MassageGrid({
           </div>
           <div className="treatment-card_body">
             <div className="eyebrow-s text-style-allcaps">{categoryLabels[t.category]}</div>
-            <h3 className="header-s font-title not-italic font-normal">{t.name}</h3>
-            <div className="body-m text-color-gray">{t.tagline}</div>
+            <h3 className="header-s font-title not-italic font-bold">{t.name}</h3>
+            <div className="body-m font-normal text-color-gray">{t.tagline}</div>
             <div className="treatment-card_price-row">
               <span className="caption-s text-color-gray">{t.prices[0].duration}</span>
-              <span className="font-small text-title-sm">{t.prices[0].price}</span>
+              <span>{formatCompactPriceLabel(t.prices[0].price)}</span>
             </div>
           </div>
         </Link>
@@ -49,8 +50,10 @@ export function PackagesGrid({ items }: { items: StaticPackage[] }) {
           </div>
           <div className="package-card_body">
             <div className="eyebrow-s text-style-allcaps">{p.subtitle}</div>
-            <h3 className="header-s font-title not-italic font-normal">{p.name}</h3>
-            <div className="body-m text-color-gray">{toPlainText(p.description)}</div>
+            <h3 className="header-s font-title not-italic font-bold">{p.name}</h3>
+            <div className="body-m font-normal text-color-gray">
+              {toPlainText(p.description)}
+            </div>
             <div className="package-includes">
               {p.includes.map((inc) => (
                 <span key={inc.label} className="package-includes_item">
@@ -62,7 +65,7 @@ export function PackagesGrid({ items }: { items: StaticPackage[] }) {
             <div className="spacer-small" />
             <div className="treatment-card_price-row">
               <span className="caption-s text-color-gray">{p.duration}</span>
-              <span className="font-small text-title-sm">{p.price}</span>
+              <span>{formatCompactPriceLabel(p.price)}</span>
             </div>
           </div>
         </Link>

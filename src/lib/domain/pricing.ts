@@ -21,4 +21,6 @@ export {
   parseDurationLabel,
   formatMembershipPriceLabel,
   formatPriceLabel,
+  formatCompactIdr,
+  formatCompactPriceLabel,
 } from "./pricing.format.ts";

@@ -23,7 +23,8 @@ export function StoryProseSection({
       <div className="container-kama py-14 md:py-16 lg:py-20">
         <PublicSectionHeader eyebrow={eyebrow} title={title} />
         <div
-          className="kama-prose text-rich-text mt-8 max-w-[70ch] text-body text-cocoa/80"
+          className="kama-prose our-story-prose text-rich-text mt-8 max-w-[70ch] text-body
+            text-cocoa/80"
           dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }}
         />
       </div>
@@ -76,7 +77,10 @@ export function OurStoryJournal({
                   {post.category}
                 </span>
               ) : null}
-              <h3 className="font-display text-title-sm transition-opacity group-hover:opacity-70">
+              <h3
+                className="font-title not-italic font-normal text-title-sm
+                  transition-opacity group-hover:opacity-70"
+              >
                 {post.title}
               </h3>
               {post.excerpt ? (
