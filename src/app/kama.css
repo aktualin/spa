@@ -639,6 +639,19 @@ video {
   color: var(--kama-gray-03);
 }
 
+.service-menu-card .treatment-card_body > .body-m,
+.service-menu-card .package-card_body > .body-m {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  box-sizing: border-box;
+}
+
 .package-card {
   display: flex;
   flex-direction: column;
