@@ -26,7 +26,7 @@ export function MassageGrid({
           </div>
           <div className="treatment-card_body">
             <div className="eyebrow-s text-style-allcaps">{categoryLabels[t.category]}</div>
-            <h3 className="header-s">{t.name}</h3>
+            <h3 className="header-s font-title not-italic font-normal">{t.name}</h3>
             <div className="body-m text-color-gray">{t.tagline}</div>
             <div className="treatment-card_price-row">
               <span className="caption-s text-color-gray">{t.prices[0].duration}</span>
@@ -49,7 +49,7 @@ export function PackagesGrid({ items }: { items: StaticPackage[] }) {
           </div>
           <div className="package-card_body">
             <div className="eyebrow-s text-style-allcaps">{p.subtitle}</div>
-            <h3 className="header-s">{p.name}</h3>
+            <h3 className="header-s font-title not-italic font-normal">{p.name}</h3>
             <div className="body-m text-color-gray">{toPlainText(p.description)}</div>
             <div className="package-includes">
               {p.includes.map((inc) => (

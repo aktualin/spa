@@ -39,7 +39,7 @@ export function WhatsNewCardBody({
             <span className="eyebrow text-cocoa/60">{eyebrow}</span>
           </div>
         ) : null}
-        <h3 className="font-display text-title-sm md:text-[1.375rem] md:leading-[1.3]">
+        <h3 className="font-title not-italic font-normal text-title-sm md:text-[1.375rem] md:leading-[1.3]">
           {card.title}
         </h3>
         {card.href && ctaLabel ? (

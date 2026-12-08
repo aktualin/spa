@@ -26,7 +26,7 @@ npm run test:e2e     # Playwright (webServer builds + serves on :3311, then runs
 There is **no** lint or format script and no ESLint/Prettier config. Unit tests
 (`npm run test:unit`) cover the pure domain modules; Playwright only loads
 `*.spec.ts` (`testMatch`), so the two suites never overlap.
-Verification = `npm run build` (it type-checks) + `npm run test:unit` + `npm run test:e2e` + a visual pass.
+Verification = `npm run build` (it type-checks) + `npm run test:e2e` + a visual pass. Unit tests (`npm run test:unit`) run only when the user explicitly asks. All git operations (commit, push, merge, branch, cherry-pick, stash) are the user's — Claude never runs them, even in a worktree.
 
 **Playwright** (`@playwright/test`, `playwright.config.ts`, `tests/`):
 
@@ -53,13 +53,12 @@ node scripts/screenshot.mjs http://localhost:3000 /tmp/kama mobile   # one viewp
 - `src/components/navigation.tsx` — **server component** (async): reads the menu from the `MenuItem` table via `getNavigationData()` and hands it to `navigation-client.tsx` (`"use client"`). Desktop mega menu (hover + click, Escape closes and returns focus) and the mobile drawer are hand-written React (state, body scroll lock). It only borrows FlyonUI *class names*; FlyonUI's JS is not running.
   - Header height comes from one token, `--kama-header-h` (`globals.css`, `@layer base`): the header, the drawer (`top-…`) and the page spacer all read it, so they cannot drift apart. Desktop nav appears at `xl` (1280px); below that it is the drawer.
   - Mega-menu content lives in `nav.megaGroups` (`src/data/content/nav-mega-groups.ts`); `nav.primary` (`src/data/content/nav.ts`) defines the header order: **Our Story · Service Menu (dropdown) · Gallery · Corporate Wellness (dropdown)**, with the **Book Now** CTA rendered *outside* the primary `<ul>` (desktop) and in the pinned drawer bar (mobile). `tests/nav.spec.ts` pins that exact order. The runtime menu is DB-driven and frozen (no admin menu editor) — see `### External links`.
-  - Active/focus state: `src/lib/domain/nav-active.ts` (pure, unit-tested) derives the current item from `usePathname()`; the active link/trigger gets `aria-current="page"` + the `linkActive` utility (`navigation-styles.ts`). A mega group is active on its root route, any child route, or when a column link matches (e.g. `/membership` activates Service Menu). Focus-visible outlines already exist on every item.
+  - Active/focus state: `src/lib/domain/nav-active.ts` (pure, unit-tested) derives the current item from `usePathname()`; the active link/trigger gets `aria-current="page"` + the `linkActive` utility (`navigation-styles.ts`). A mega group is active on its root route, any child route, or when a column link matches (e.g. `/treatments/add-ons` activates Service Menu). Focus-visible outlines already exist on every item.
 - `src/components/icons.tsx` — all inline SVG icons. Add new icons there, not inline in pages.
 - `src/lib/whatsapp.ts` — the only place that builds a `wa.me` URL (see `## Architecture decisions`).
 - `src/components/reveal.tsx` — client component that reveals a block when it scrolls into view.
 - `src/components/whatsapp-button.tsx` — the floating WhatsApp button (used by `src/app/layout.tsx`).
 - `src/components/copyright-year.tsx` — client component that prints the current year.
-- `src/components/home/reviews-marquee.tsx` — the reviews marquee (auto-scrolling, pauses on hover/focus/touch).
 - `src/components/home/hero.tsx` — server wrapper for the homepage hero/banners; `src/components/home/hero-slider.tsx` is the client hero media slider.
 - `src/lib/domain/hero-slide.ts` — pure media URL validation + `HeroSlide` fallback/resolve rules (unit tested).
 - `src/components/forms/*` — reservation form, wired to `POST /api/reservation` with an admin inbox (see `## Architecture decisions`). It takes `{ branches, services, copy }` props (services = pilihan treatment/package dari `getReservationServices()`, copy dari `getFormsCopy()`) and is used by both `/contact` and `/reservation`. (The newsletter form only lives on the `feat/newsletter` branch.)
@@ -93,10 +92,10 @@ Conventions:
 - `next.config.ts` enables `cacheComponents: true` (Cache Components), `partialPrefetching: true`, `reactCompiler: true` (React Compiler runs via `babel-plugin-react-compiler`). Dynamic APIs need explicit handling under Cache Components — check `node_modules/next/dist/docs/` before adding dynamic data.
 - `next dev` rewrites the managed block at the top of this file. Keep it byte-identical or every dev run produces a diff.
 - `opencode.json` is gitignored but holds a hardcoded provider API key — never commit it or paste it into files.
-- The menu page anchors are `#massage`, `#body`, `#face`, `#head`, `#bath`, `#packages`, `#gallery` — in that order. The Service Menu dropdown links `#massage` (Body Massage + Chair Services), `#body` (Add Ons) and `#packages` (All Day Spa Packages); `#face`/`#head`/`#bath` are reached from the footer, not the header. `additionalServices` (`AdditionalService[]`) carries the `category` + `anchor` that decide where each add-on is rendered.
+- The menu page anchors are `#massage`, `#body`, `#face`, `#head`, `#bath`, `#packages`, `#gallery` — in that order. The Service Menu dropdown and the footer "Services" column do **not** use these anchors: every service link opens its catalog category page (`/treatments/<category>`, see `### External links`), because `#massage` mixes the chair (Reflexology) and body-massage categories and `#body` shows only the `BODY` add-ons — both were ambiguous to guests. `/menu` stays reachable as the "View all treatments" page. `additionalServices` (`AdditionalService[]`) carries the `category` + `anchor` that decide where each add-on is rendered.
 - The fixed header clearance comes from **one** token, `--kama-header-h`: the header, the drawer, the page spacer (`Navigation`) and the anchor offset (`:where([id]) { scroll-margin-top: calc(var(--kama-header-h) + 1rem) }`) all read it. Never add a hardcoded header-sized padding: `.main-wrapper` has `padding-top: 0 !important` precisely because the Navigation spacer already reserves that space (a second offset is the classic "content starts too low" bug here).
 - Files are split to **≤100 lines** (≤110 only when a split would be truly awkward): implementation lives in sibling modules (`foo.helpers.ts`, `foo.save.ts`, `foo-parts.tsx`, …) and the original path stays a **barrel** re-exporting the same public symbols, so imports never break. Server-action barrels must **not** carry `"use server"` — the directive belongs on each implementation module; a `"use server"` file may only export async functions defined in it, so re-exports there fail the build. Relative imports in chains reachable from `node --test` need explicit `.ts` extensions (`allowImportingTsExtensions` is on).
-- Git: branch `main`, remote `origin` = `git@github.com:adamhavva/spa.git`, deploy target is Vercel.
+- Git: branch `main`, remote `origin` = `git@github.com:adamhavva/spa.git`, deploy target is Vercel. **Git is user-owned**: Claude does not commit, push, merge, create branches, or cherry-pick; it reports SHAs/commands for the user to run.
 
 ## Architecture decisions
 
@@ -123,16 +122,19 @@ Numbers and messages live in the database (`SiteSettings` + `WhatsAppTemplate`),
   - `whatsAppHref(context, { custom, values })` — resolves the context template (a per-item `custom` message wins) + the configured number.
   - `branchWhatsAppHref({ address, whatsappNumber })` — per-branch link, `location` context.
   - `corporateWhatsAppHref(picPhone)` — the "Talk to Roy" line on `/corporate`.
+  - `officeWhatsAppHref()` (`src/lib/content/whatsapp.office.ts`) — the office line in the footer "Connect With Us": uses `SiteSettings.officeWhatsappNumber` and **never falls back to the booking number** — office and booking channels are separate by design; empty/invalid → the footer row is hidden.
   - All return `null` when no number is configured → **hide the button**, never render a fake number.
-- Context registry: `WHATSAPP_CONTEXTS` (`src/lib/domain/whatsapp-template.contexts.ts`) — 9 contexts: `default`, `treatment`, `package`, `promo`, `gift`, `membership`, `retail`, `location`, `event`. Placeholders are double-brace (`{{address}}`, `{{event}}`, …). The admin template page iterates the registry, so new contexts appear automatically.
+- Context registry: `WHATSAPP_CONTEXTS` (`src/lib/domain/whatsapp-template.contexts.ts`) — 10 contexts: `default`, `treatment`, `package`, `promo`, `gift`, `membership`, `retail`, `location`, `event`, `office`. Placeholders are double-brace (`{{address}}`, `{{event}}`, …). The admin template page iterates the registry, so new contexts appear automatically.
 - Every phone number rendered on the site is a WhatsApp link, **not** a `tel:` link.
 - Membership CTAs ("Join KAMA Now", "Join Now") use the `membership` template; they no longer link to `/contact`.
+- Footer "Connect With Us" office row: the number is displayed in local format via `formatWhatsAppLocalDisplay` (`src/lib/domain/site-settings.phone.ts`: `6281188072287` → `0811 8807 2287`); the link's accessible name is sr-only "Office WhatsApp:" + the visible number (label-in-name, WCAG 2.5.3). Rendered by `src/components/footer-connect.tsx` (social icon row + office pill, extracted from `footer-brand.tsx`). The booking FAB (`whatsapp-button.tsx`) keeps `whatsappNumber` + the `default` context — `tests/whatsapp-links.spec.ts` pins the separation.
 
 ### Admin-editable brand, SEO & microcopy
 
 - Brand: `SiteSettings.logoMarkLightUrl/logoMarkDarkUrl/logoLockupUrl`, `brandWordmarkTop/Bottom`, `brandLogoAlt` — consumed by the logo, footer lockup, hero slider and admin login, with the local `public/img/kama` assets as fallbacks.
 - SEO is **fully automatic — there is no SEO admin module** (the whole "Halaman & Navigasi" group — Halaman & URL, Teks Halaman, Cabang, SEO — was removed from the dashboard). Next Metadata API does the work: `src/app/layout-metadata.ts generateRootMetadata` reads `SiteSettings.seoSiteName/seoDefaultTitle/seoDefaultDescription/seoOgDescription/seoOgLocale/seoTitleTemplate/seoKeywords[]` and falls back to the constants in `src/lib/domain/seo.ts`; per-page metadata comes from `withPageSeo` (`src/lib/content/seo.queries.ts`, `PageSeo` rows are DB-managed). Per-route code defaults (title/description/keywords) live in `PAGE_SEO_DEFAULTS` (`src/lib/domain/seo.pages*.ts`, one entry per `PUBLIC_STATIC_ROUTES` path): `mergePageSeo` fills any gap when a page passes empty defaults, and dynamic routes inherit via longest-prefix match (`/treatments/massage/x` → `/treatments`). Keywords per page = explicit `keywords` in the page's defaults, else route keywords + global keywords (`SiteSettings.seoKeywords` or `FALLBACK_KEYWORDS`) deduped case-insensitively, capped at `MAX_PAGE_KEYWORDS` (12). Precedence everywhere: `PageSeo` DB override → page explicit defaults → route registry → root defaults. `/robots.txt` is `src/app/robots.ts` (blocks `/admin` + `/api`, noindex on staging via `SEO_NOINDEX=1`/Vercel preview) and `/sitemap.xml` is `src/app/sitemap.ts` (generated from the DB). `gscVerification`, `faviconUrl` and `defaultOgImageUrl` have **no editor UI** — existing DB values keep working, empty values fall back.
 - Footer hrefs: `SiteSettings.footerMembershipLearnHref/footerPrivacyHref/footerTermsHref`.
+- Office WhatsApp: `SiteSettings.officeWhatsappNumber` (Kontak & Umum, optional) — shown in the footer as `0811 8807 2287`, hidden when empty. Migration `20261127150000_footer_connect_with_us` backfills `6281188072287` only when empty, INSERTs the `office` WhatsAppTemplate, and consolidates the public contact email `SiteSettings.email` → `marketing@kamaspa.id` (guarded on the exact old value `hello@kamaspa.id`, including a substring REPLACE in the privacy/terms `StaticPage.bodyHtml`).
 - Mega-menu highlights: `MenuItem.highlightBadge/highlightEyebrow` (root items only).
 - Corporate photos: `CorporateContent.heroImageUrl/Alt`, `aboutImageUrl/Alt`, `inSpaImageUrl/Alt`.
 - Microcopy, aria labels and CTA hrefs: `ContentBlock` registry `src/lib/domain/page-copy.ts` (groups include `links`, `microcopy`, `forms`). Server parents read `getPageCopy()`/`copy(blocks, key)`; client components receive strings via props. Placeholders are single-brace (`{n}`, `{m}`, `{name}`, `{title}`) and are replaced at render. Values are seed/migration-managed — the `/admin/page-copy` editor no longer exists.
@@ -147,7 +149,7 @@ Numbers and messages live in the database (`SiteSettings` + `WhatsAppTemplate`),
 
 ### Maps
 
-- `/contact` (`src/app/contact/contact-locations.tsx`) renders three things: a Leaflet/OpenStreetMap overview map of all branches (`src/components/contact/location-map.tsx`, centre = average branch coordinate), one `LocationInfo` card per branch, and an optional Google Maps iframe from `SiteSettings.mapsEmbedUrl`.
+- `/contact` (`src/app/contact/contact-locations.tsx`) shows only the **first branch** in admin order (`branches.slice(0, 1)` in `page.tsx`; the other branches stay selectable on `/reservation`): one `LocationInfo` card beside a Leaflet/OpenStreetMap map — card left, map right at `lg`, stacked below (`src/components/contact/location-map.tsx`, centre = average branch coordinate, zoom 15 for a single location) — plus an optional Google Maps iframe from `SiteSettings.mapsEmbedUrl`. The reservation form on `/contact` receives the same single branch. Section title is singular "Our Location" (seed + migration `20261127120000_contact_single_location`).
 - Branches come from the database (`src/lib/content/branches`, type `Branch`), not `src/data`; rows are DB-managed (the `/admin/branches` editor was removed). Neither the OSM overview map nor the `embed?pb=...` iframe needs a **Maps API key**, so nothing needs billing.
 - Per-branch "Dapatkan Rute" and WhatsApp links are built in `LocationInfo` from the branch row + `branchWhatsAppHref`; the flagship branch (`FLAGSHIP_LOCATION_SLUG`) also gets a Fresha booking link (`SiteSettings.freshaUrl`).
 - There is **no `/locations` route and no `location-cards.tsx`** anymore. Older references to `locations[].mapEmbed`/`mapDirections` point at legacy seed data (`src/data/content/locations.ts`), not at the rendered embed.
@@ -157,13 +159,13 @@ Numbers and messages live in the database (`SiteSettings` + `WhatsAppTemplate`),
 - `nav.primary` entries may carry `external: true`. External items render as `<a target="_blank" rel="noopener noreferrer">` in **both** the desktop nav and the mobile drawer (never `next/link`). There are currently **no** external items in the header — the old Google Drive "Service Menu" PDF link was removed.
 - **Header structure (frozen, DB-driven).** The admin menu editor was removed, so the runtime menu comes from the `MenuItem` table (`getNavigationData()` falls back to an *empty* nav, never the seed). Any structural change must land in **both** the static seed (`src/data/content/nav.ts` + `nav-mega-groups.ts`, used by fresh DBs and the unit parity tests) **and** an idempotent SQL migration for existing DBs. The current order — pinned by `tests/nav.spec.ts` — is:
   1. **Our Story** → `/our-story` (plain link).
-  2. **Service Menu** → `/menu`, mega group `services`: one column "Services" listing, in order, **Body Massage** (`/menu#massage`), **Chair Services** (`/menu#massage`), **Add Ons** (`/menu#body`), **All Day Spa Packages** (`/menu#packages`), **Loyalty Member** (`/membership`), plus the membership highlight card and a "View all treatments" footer link.
+  2. **Service Menu** → `/menu`, mega group `services`: one column "Services" listing, in order, **Body Massage** (`/treatments/body-massage`), **Chair Services** (`/treatments/reflexology` — the admin category is named "Reflexology"), **Add Ons** (`/treatments/add-ons`), **All Day Spa Packages** (`/treatments/packages`). "Loyalty Member" was removed from the dropdown (migration `20261205120000_remove_loyalty_member_nav`) — membership is not a service. One pattern on purpose: each link = one admin catalog category page (migrations `20261205090000`, `20261205100000`, `20261205110000`; the footer column mirrors it), plus the membership highlight card and a "View all treatments" footer link.
   3. **Gallery** → `/gallery` (plain link; also in the footer About group).
   4. **Corporate Wellness** → `/corporate`, mega group `corporate` (content unchanged).
   5. **Book Now** → CTA from `SiteSettings.bookNowLabel/bookNowHref` (default `/reservation`), rendered *outside* the primary `<ul>` on desktop and in the pinned drawer bar on mobile — never a primary `<li>`.
 - Contact and the standalone Reservation item are **no longer top-level header entries** (the footer is untouched). Migration `20261126090000_nav_restructure` deletes the `/contact`, `/reservation` and `drive.google.com` header roots, rebuilds the `services` children, adds Our Story, reorders the roots and backfills the Book Now CTA. It early-returns on an empty DB (so `scripts/seed.mts` still seeds fresh databases) and is idempotent on re-run. Earlier migrations: `20261116090000_menu_gallery_link` (Gallery), `20261116150000_public_reservation` (Reservation, since removed).
 - Active/focus state is documented under `src/components/navigation.tsx` in `## Where things live` (`nav-active.ts` + `aria-current="page"`).
-- Social + partnership live in `site.social`: Instagram `kama__spa`, TikTok `@kama__spa`, partnership email `marketing@kamaspa.id`. Facebook was dropped (no brand account).
+- Social + partnership live in `site.social`: Instagram `kama__spa`, TikTok `@kama__spa`, partnership email `marketing@kamaspa.id`. Facebook was dropped (no brand account). The public contact email (`SiteSettings.email`, footer Email icon) is also `marketing@kamaspa.id` since `20261127150000_footer_connect_with_us` (was `hello@kamaspa.id`). Runtime footer socials come from DB columns via `footerSocials()` (`src/lib/domain/site-settings.footer.ts`), not from `site.social`.
 - Icons for socials live in `src/components/icons.tsx` and must match the platform (Instagram / TikTok / envelope for email) — no generic globe/link glyphs.
 
 ### Motion and reveal
@@ -172,7 +174,6 @@ Numbers and messages live in the database (`SiteSettings` + `WhatsAppTemplate`),
 - Anti-FOUC contract: content is **visible by default**. `src/app/layout.tsx` sets `document.documentElement.dataset.js = "true"` from a tiny inline script; CSS hides `.kama-reveal` **only** when that flag is present (`html[data-js="true"] .kama-reveal`). If JS fails, the page still shows everything.
 - `prefers-reduced-motion: reduce` disables every animation (reveal, WhatsApp pulse, carousel auto-motion).
 - Custom animations live in `src/app/kama.css` (or `@theme { --animate-* }` + `@keyframes` in `globals.css` for Tailwind v4 utilities) — never in `hiatus.css`.
-- The reviews section is a marquee (`src/components/home/reviews-marquee.tsx`): the track scrolls continuously and pauses on hover/focus/touch; `prefers-reduced-motion` turns it into a static swipeable list (duplicate copy hidden). When there are no published reviews the whole section — heading included — is hidden.
 
 ### Homepage hero media
 
@@ -205,7 +206,7 @@ Every card in a grid must:
 2. push its footer to the bottom: body `flex: 1` + CTA `margin-top: auto`,
 3. stay centred: grid `justify-items: center` + the card `margin-inline: auto` when it has a max width.
 
-Card families that must obey this together: `.treatment-card`, `.package-card`, `.location-card_component`, `.contact-card`, `.benefits_card`, `.whats-new_card`, `.review_card`. A new card family must be added to this list when it is introduced.
+Card families that must obey this together: `.treatment-card`, `.package-card`, `.location-card_component`, `.contact-card`, `.benefits_card`, `.whats-new_card`. A new card family must be added to this list when it is introduced.
 
 ### Visitor analytics (first-party, no GA dependency)
 
@@ -224,7 +225,7 @@ Card families that must obey this together: `.treatment-card`, `.package-card`, 
 - [x] **U4** Every phone number opens WhatsApp with the matching template.
 - [x] **U5** Footer partnership text is a `mailto:` to `marketing@kamaspa.id`.
 - [x] **U6** Copyright year follows the current year automatically.
-- [x] **U7** Reviews on the homepage are a swipeable carousel (mobile + desktop).
+- [x] **U7** Reviews on the homepage are a swipeable carousel (mobile + desktop). *(Removed 2026-11-27: the whole Reviews feature — homepage section + admin module + `HomepageReview` table — was deleted; migration `20261127140000_remove_homepage_reviews`.)*
 - [x] **U8** Floating WhatsApp button uses the brand glyph and has an animation.
 - [x] **U9** Content reveals block by block while scrolling, with animation.
 - [x] **U10** All cards are consistent: equal height, aligned buttons, centred on every device.

@@ -49,7 +49,7 @@ export async function TreatmentCard({ treatment, withCta = false }: TreatmentCar
           newLabel={copy(pageCopy, "global.badge_new")}
           bestSellerLabel={copy(pageCopy, "global.badge_best_seller")}
         />
-        <h3 className="header-s">
+        <h3 className="header-s font-title not-italic font-normal">
           <Link href={`/treatments/${treatment.categorySlug}/${treatment.slug}`}>
             {treatment.name}
           </Link>

@@ -40,7 +40,7 @@ export function SignatureTreatmentCard({
           newLabel={copy(copyBlocks, "global.badge_new")}
           bestSellerLabel={copy(copyBlocks, "global.badge_best_seller")}
         />
-        <h3 className="font-display text-title-sm md:text-[1.375rem] md:leading-[1.3]">
+        <h3 className="font-title not-italic font-normal text-title-sm md:text-[1.375rem] md:leading-[1.3]">
           {treatment.name}
         </h3>
         {treatment.description ? (
