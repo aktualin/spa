@@ -639,6 +639,10 @@ video {
   color: var(--kama-gray-03);
 }
 
+.body-m.text-color-gray {
+  font-weight: 300;
+}
+
 .service-menu-card .treatment-card_body > .body-m,
 .service-menu-card .package-card_body > .body-m {
   display: block;
