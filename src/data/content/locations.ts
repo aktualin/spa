@@ -21,12 +21,12 @@ export const locations: Location[] = [
   {
     kind: "treatment",
     slug: "south-jakarta",
-    name: "South Jakarta",
+    name: "KAMA Spa",
     area: "Kramat Pela",
     address: "Jl. Barito I No.21, Kramat Pela, Jakarta Selatan",
     phone: "+62 813-1605-2040",
     email: "hello@kamaspa.id",
-    hours: "Mon – Sun. 10 AM – 8 PM",
+    hours: "Monday to Sunday — 10 AM to 9 PM",
     tag: "Flagship",
     image: asset("img/kama/01-incense.jpg"),
     mapEmbed:

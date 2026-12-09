@@ -13,5 +13,5 @@ export const site = {
   email: "marketing@kamaspa.id",
   /** Collaboration & partnership enquiries. */
   partnershipEmail: "marketing@kamaspa.id",
-  hours: "Mon – Sun. 10 AM – 8 PM",
+  hours: "Monday to Sunday — 10 AM to 9 PM",
 };
