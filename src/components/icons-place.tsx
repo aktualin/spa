@@ -14,6 +14,26 @@ export function LocationPin({ className }: IconProps) {
   );
 }
 
+export function Directions({ className }: IconProps) {
+  return (
+    <IconFrame viewBox="0 0 24 24" className={className}>
+      <path
+        d="m12 2.75 9.25 9.25L12 21.25 2.75 12 12 2.75Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 12h7m-3-3 3 3-3 3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </IconFrame>
+  );
+}
+
 export function Clock({ className }: IconProps) {
   return (
     <IconFrame viewBox="0 0 24 24" className={className}>

@@ -16,5 +16,5 @@ export {
 } from "./icons-ui";
 export { Instagram, Facebook, TikTok, Email } from "./icons-social";
 export { WhatsApp, WhatsAppBrand } from "./icons-whatsapp";
-export { LocationPin, Clock } from "./icons-place";
+export { LocationPin, Directions, Clock } from "./icons-place";
 export { ChevronLeft, ChevronRight, Pause, Play } from "./icons-media";

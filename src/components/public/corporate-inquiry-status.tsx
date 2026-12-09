@@ -12,7 +12,6 @@ export function InquiryUnavailable({
 }) {
   return (
     <div role="status" className="flex flex-col gap-3 border border-cocoa/20 bg-cream px-6 py-8">
-      <p className="text-body text-cocoa/80">{labels.unavailable}</p>
       <div className="flex flex-wrap gap-3">
         {whatsappHref ? (
           <a

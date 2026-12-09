@@ -57,10 +57,14 @@ export function ReservationForm({
 
   if (state === "sent") {
     return (
-      <div className="w-form-done" style={{ display: "block" }}>
-        <div className="body-m">
-          <Check /> {copy.success}
-        </div>
+      <div
+        role="status"
+        className="flex flex-col items-center gap-4 border border-cocoa/20 bg-white px-6 py-10 text-center"
+      >
+        <span className="flex size-14 items-center justify-center rounded-full border-2 border-cocoa text-cocoa">
+          <Check className="size-6" />
+        </span>
+        <p className="max-w-[42ch] text-title-sm text-cocoa">{copy.success}</p>
       </div>
     );
   }
