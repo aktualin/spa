@@ -13,6 +13,9 @@ export const OG_LOCALE = "en_US";
 /** Keywords cadangan bila admin belum mengisi daftar keywords di Kontak & Umum. */
 export const FALLBACK_KEYWORDS: string[] = [
   "KAMA Spa",
+  "KAMASPA",
+  "KAMA",
+  "KAMA Spa Jakarta",
   "massage Jakarta",
   "spa South Jakarta",
   "day spa",

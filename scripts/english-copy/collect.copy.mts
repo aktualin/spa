@@ -53,7 +53,8 @@ export function siteSettings(): CopyRow[] {
     seoOgLocale: OG_LOCALE,
     seoTitleTemplate: TITLE_TEMPLATE,
     seoKeywords: [
-      "KAMA Spa", "massage Jakarta", "spa South Jakarta", "day spa",
+      "KAMA Spa", "KAMASPA", "KAMA", "KAMA Spa Jakarta",
+      "massage Jakarta", "spa South Jakarta", "day spa",
       "corporate wellness", "Sukma Laya", "Urip Padma",
     ],
   })];

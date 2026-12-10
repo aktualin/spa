@@ -408,6 +408,9 @@ async function seedSiteSettings() {
     seoTitleTemplate: TITLE_TEMPLATE,
     seoKeywords: [
       "KAMA Spa",
+      "KAMASPA",
+      "KAMA",
+      "KAMA Spa Jakarta",
       "massage Jakarta",
       "spa South Jakarta",
       "day spa",

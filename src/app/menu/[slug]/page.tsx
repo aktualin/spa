@@ -8,6 +8,7 @@ import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { withPageSeo } from "@/lib/content/seo";
 import { toPlainText } from "@/lib/domain/rich-text";
 import { MenuDetailContent } from "./menu-detail-content";
+import { menuCanonicalPath } from "./menu-canonical";
 
 // Slug untuk prerender saat build diambil dari database. Bila DB tidak
 // terjangkau saat build (fallback kosong), pakai slug statis — Cache
@@ -41,6 +42,7 @@ export async function generateMetadata({
       entry.kind === "package"
         ? toPlainText(`${entry.subtitle}. ${toPlainText(entry.description)}`, 160)
         : toPlainText([entry.tagline, toPlainText(entry.description)].filter(Boolean).join(". "), 160),
+    alternates: { canonical: await menuCanonicalPath(slug) },
   });
 }
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { StructuredData } from "@/components/structured-data";
+import { getSiteStructuredData } from "@/lib/content/structured-data";
 import {
   getHeroSlides,
   getHomepageSections,
@@ -46,6 +48,7 @@ export default async function Home() {
     stats,
     heroSlides,
     pageCopy,
+    structuredData,
   ] = await Promise.all([
     getHomepageSections(),
     getMembershipProgram(),
@@ -53,6 +56,7 @@ export default async function Home() {
     getHomepageStats(),
     getHeroSlides(),
     getPageCopy(),
+    getSiteStructuredData(),
   ]);
 
   const showFooter = sections.footer?.isEnabled ?? true;
@@ -70,6 +74,7 @@ export default async function Home() {
     <>
       <Navigation />
       <main className="flex-1">
+        <StructuredData data={structuredData} />
         {/* Satu <h1> per halaman: biasanya dari Hero. Bila admin mematikan
             Hero, judul tetap ada untuk mesin pencari & pembaca layar tanpa
             mengubah tampilan. */}

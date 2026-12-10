@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
+import { StructuredData } from "@/components/structured-data";
 import { getJournalPost, getJournalPosts } from "@/lib/content/journal";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { journalListHref } from "@/lib/domain/journal";
 import { sanitizeHtml } from "@/lib/domain/sanitize";
+import { journalPostPageJsonLd } from "@/lib/page-structured-data";
 import { JournalPostHeader } from "./journal-post-header";
 import { JournalPostOthers } from "./journal-post-others";
 
@@ -26,6 +28,7 @@ export async function JournalPostContent({ params }: JournalPostPageProps) {
 
   return (
     <main className="flex-1">
+      <StructuredData data={journalPostPageJsonLd(post)} />
       <JournalPostHeader post={post} pageCopy={pageCopy} />
 
       <Reveal as="section" className="bg-cream">

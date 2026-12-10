@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
+import { StructuredData } from "@/components/structured-data";
 import { getBranches } from "@/lib/content/branches";
 import { getFormsCopy } from "@/lib/content/forms";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { getReservationServices } from "@/lib/content/reservation";
 import { withPageSeo } from "@/lib/content/seo";
 import { getSiteSettings } from "@/lib/content/site";
+import { getSiteStructuredData } from "@/lib/content/structured-data";
 import { branchWhatsAppHref } from "@/lib/content/whatsapp";
 import { ContactLocations } from "./contact-locations";
 import { ContactReservation } from "./contact-reservation";
@@ -20,12 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage() {
   // Cabang dikelola di modul Cabang; alamat, jam, nomor, peta, dan koordinat
   // per cabang. Nomor/jam yang dikosongkan per cabang mengikuti Kontak & Umum.
-  const [branches, settings, pageCopy, formsCopy, services] = await Promise.all([
+  const [branches, settings, pageCopy, formsCopy, services, structuredData] = await Promise.all([
     getBranches(),
     getSiteSettings(),
     getPageCopy(),
     getFormsCopy(),
     getReservationServices(),
+    getSiteStructuredData(),
   ]);
   // Halaman kontak hanya menampilkan cabang pertama (urutan admin): satu
   // alamat + peta berdampingan. Cabang lain tetap tersedia di /reservation.
@@ -45,6 +48,7 @@ export default async function ContactPage() {
     <>
       <Navigation />
       <main className="main-wrapper">
+        <StructuredData data={structuredData} />
         <Reveal as="section" className="page-hero">
           <div className="padding-global">
             <div className="container-large">

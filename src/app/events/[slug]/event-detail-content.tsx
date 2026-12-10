@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "@/components/icons";
 import { PublicPageHeader } from "@/components/public/page-parts";
 import { EventGallery, formatEventDate } from "@/components/public/events/event-parts";
+import { StructuredData } from "@/components/structured-data";
 import { getEvent } from "@/lib/content/events";
 import { copy, getPageCopy } from "@/lib/content/page-copy";
 import { whatsAppHref } from "@/lib/content/whatsapp";
 import { toPlainText } from "@/lib/domain/rich-text";
+import { eventPageJsonLd } from "@/lib/page-structured-data";
 import { DetailCover } from "../../_components/detail-parts";
 import { EventDetailBody } from "./event-detail-body";
 
@@ -31,6 +33,7 @@ export async function EventDetailContent({ params }: EventDetailPageProps) {
 
   return (
     <main className="flex-1">
+      <StructuredData data={eventPageJsonLd(event)} />
       <PublicPageHeader
         eyebrow={formatEventDate(event.startDate, event.endDate)}
         title={event.title}

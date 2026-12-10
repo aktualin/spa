@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
+import { StructuredData } from "@/components/structured-data";
 import { WaLink } from "@/components/public/wa-button";
 import { carouselLabels } from "@/components/carousel-labels";
 import { ImageCarousel } from "@/components/image-carousel";
@@ -10,6 +11,7 @@ import { formatCompactIdr, formatDuration } from "@/lib/domain/pricing";
 import { formatIdr } from "@/lib/format";
 import { whatsAppHref } from "@/lib/content/whatsapp";
 import { RichText } from "@/components/rich-text";
+import { packagePageJsonLd } from "@/lib/page-structured-data";
 import { BackLink } from "../../../_components/detail-parts";
 import { buildGallery } from "../../../_components/gallery";
 import { OtherPackages, PackageIncludes } from "./package-detail-sections";
@@ -43,6 +45,7 @@ export async function PackageDetailContent({ params }: PackagePageProps) {
 
   return (
     <main className="flex-1">
+      <StructuredData data={packagePageJsonLd(pkg)} />
       <Reveal as="section" className="bg-cream-soft">
         <div className="container-kama py-14 md:py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
